@@ -4,6 +4,8 @@
 - Migrated patches from `SteamManager` to `SteamLobbyManager` and `PlatformManager`
 - Prevented spoof accounts from overwriting meta save data
 - Added safe guards for empty Photon App IDs and early `ConfigManager` initialization
+- Improved multi-instance thread-safety in `JsonSave` (mutex on read + `FileShare.Read` on write)
+- Added `PunManager.SetItemNameRPC` null-view bypass to prevent PhotonHandler crashes
 
 ## v1.5.0
 

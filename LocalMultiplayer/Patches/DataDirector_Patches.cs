@@ -12,23 +12,15 @@ internal static class DataDirector_Patches
     [HarmonyPostfix]
     private static void PhotonSetAppId_Patch()
     {
-        if (ConfigManager.Photon_AppIdRealtime == null || ConfigManager.Photon_AppIdVoice == null)
-        {
-            return;
-        }
-
-        string realtime = ConfigManager.Photon_AppIdRealtime.Value?.Trim();
-        string voice = ConfigManager.Photon_AppIdVoice.Value?.Trim();
-
-        if (string.IsNullOrEmpty(realtime) || string.IsNullOrEmpty(voice))
+        if (!ConfigManager.HasPhotonAppIds)
         {
             Logger.LogWarning("Photon App IDs are empty in global.cfg; keeping default game App IDs.");
             return;
         }
 
         AppSettings appSettings = PhotonNetwork.PhotonServerSettings.AppSettings;
-        appSettings.AppIdRealtime = realtime;
-        appSettings.AppIdVoice = voice;
+        appSettings.AppIdRealtime = ConfigManager.Photon_AppIdRealtime.Value.Trim();
+        appSettings.AppIdVoice = ConfigManager.Photon_AppIdVoice.Value.Trim();
     }
 
     [HarmonyPatch(nameof(DataDirector.SaveSettings))]
