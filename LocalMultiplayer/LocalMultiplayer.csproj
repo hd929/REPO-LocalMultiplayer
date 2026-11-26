@@ -7,7 +7,7 @@
     
     <AssemblyName>com.github.zehsteam.$(MSBuildProjectName)</AssemblyName> <!-- PLUGIN_GUID -->
     <Product>$(MSBuildProjectName)</Product>                               <!-- PLUGIN_NAME -->
-    <Version>1.5.0</Version>                                               <!-- PLUGIN_VERSION -->
+    <Version>1.5.1</Version>                                               <!-- PLUGIN_VERSION -->
     <Authors>Zehs</Authors>
     <Description>Play multiplayer locally with one Steam account.</Description>
     <Copyright>Copyright © 2026 Zehs</Copyright>
@@ -56,7 +56,7 @@
   
   <!-- Game References (START) - R.E.P.O.GameLibs.Steam package is not updated yet -->
   <PropertyGroup>
-    <GameManagedFolder>D:\SteamLibrary\steamapps\common\REPO\REPO_Data\Managed</GameManagedFolder>
+    <GameManagedFolder>C:\Program Files (x86)\Steam\steamapps\common\REPO\REPO_Data\Managed</GameManagedFolder>
   </PropertyGroup>
 
   <ItemGroup>

@@ -25,6 +25,7 @@ internal class Plugin : BaseUnityPlugin
         LocalMultiplayer.Logger.LogInfo($"{MyPluginInfo.PLUGIN_NAME} has awoken!");
 
         Config = Utils.CreateGlobalConfigFile(this);
+        ConfigManager.Initialize(Config);
 
         GlobalSave = new JsonSave(Utils.GetPluginPersistentDataPath(), "GlobalSave");
 
@@ -37,7 +38,5 @@ internal class Plugin : BaseUnityPlugin
         _harmony.PatchAll(typeof(MenuPageMain_Patches));
         _harmony.PatchAll(typeof(PlayerAvatar_Patches));
         _harmony.PatchAll(typeof(MetaManager_Patches));
-
-        ConfigManager.Initialize(Config);
     }
 }

@@ -1,4 +1,11 @@
-# v1.5.0
+# v1.5.1
+
+- Compatibility fixes for R.E.P.O. v0.5.4
+- Migrated patches from `SteamManager` to `SteamLobbyManager` and `PlatformManager`
+- Prevented spoof accounts from overwriting meta save data
+- Added safe guards for empty Photon App IDs and early `ConfigManager` initialization
+
+## v1.5.0
 
 - Updated for R.E.P.O. v0.4.0
 

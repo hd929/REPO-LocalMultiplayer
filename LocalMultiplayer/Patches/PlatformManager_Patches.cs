@@ -12,7 +12,7 @@ internal static class PlatformManager_Patches
     [HarmonyPostfix]
     private static void SetPhotonAuthTicket_Patch()
     {
-        if (PlatformManager.instance.activePlatform.IsInitialised())
+        if (PlatformManager.instance?.activePlatform?.IsInitialised() == true && PhotonNetwork.AuthValues != null)
         {
             // Remove Steam auth
             PhotonNetwork.AuthValues.AuthType = CustomAuthenticationType.None;
